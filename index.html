@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date Night Review Boutique 🍓</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Scattered strawberry background layer -->
+    <div id="strawberry-bg" aria-hidden="true"></div>
+
+    <!-- Confetti container -->
+    <div id="confetti-container" aria-hidden="true"></div>
+
+    <main class="container">
+        <section class="product-card" id="review-card">
+            <div class="badge-row">
+                <span class="badge">✨ Verified Date</span>
+            </div>
+
+            <header class="product-header">
+                <div class="product-thumb">🍓</div>
+                <div>
+                    <h1>Date Night Experience</h1>
+                    <p class="subtitle">Limited Edition • Sold &amp; Hosted by Juan</p>
+                </div>
+            </header>
+
+            <form id="review-form">
+                <!-- Overall Star Rating -->
+                <div class="form-group">
+                    <label class="section-label">Overall Rating</label>
+                    <div class="star-rating" id="star-rating" role="radiogroup" aria-label="Overall Rating">
+                        <button type="button" class="star" data-value="1" aria-label="1 star">★</button>
+                        <button type="button" class="star" data-value="2" aria-label="2 stars">★</button>
+                        <button type="button" class="star" data-value="3" aria-label="3 stars">★</button>
+                        <button type="button" class="star" data-value="4" aria-label="4 stars">★</button>
+                        <button type="button" class="star" data-value="5" aria-label="5 stars">★</button>
+                    </div>
+                    <p class="rating-caption" id="rating-caption">Tap a star to rate your experience</p>
+                </div>
+
+                <!-- Category Sliders -->
+                <div class="form-group sliders-box">
+                    <label class="section-label">Quality Check</label>
+
+                    <div class="slider-row">
+                        <div class="slider-top">
+                            <span>Food &amp; Vibes</span>
+                            <span class="slider-val" id="val-vibes">10/10</span>
+                        </div>
+                        <input type="range" id="vibes" min="1" max="10" value="10" />
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-top">
+                            <span>Humor / Jokes</span>
+                            <span class="slider-val" id="val-humor">10/10</span>
+                        </div>
+                        <input type="range" id="humor" min="1" max="10" value="10" />
+                    </div>
+
+                    <div class="slider-row">
+                        <div class="slider-top">
+                            <span>Company</span>
+                            <span class="slider-val" id="val-company">10/10</span>
+                        </div>
+                        <input type="range" id="company" min="1" max="10" value="10" />
+                    </div>
+                </div>
+
+                <!-- Highlight Pills -->
+                <div class="form-group">
+                    <label class="section-label">Highlights (pick all that apply)</label>
+                    <div class="pill-grid" id="pill-grid">
+                        <button type="button" class="pill">Great food 😋</button>
+                        <button type="button" class="pill">Made me laugh 😂</button>
+                        <button type="button" class="pill">Cute vibes ✨</button>
+                        <button type="button" class="pill">10/10 gentleman</button>
+                        <button type="button" class="pill">Would not recommend</button>
+                        <button type="button" class="pill">BOI if u don't-</button>
+                    </div>
+                </div>
+
+                <!-- Written Review -->
+                <div class="form-group">
+                    <label class="section-label" for="review-text">Customer Review</label>
+                    <textarea id="review-text"
+                              rows="4"
+                              placeholder="Spill the tea... favorite moment, honest thoughts, or any complaints for management?"
+                              required></textarea>
+                </div>
+
+                <!-- Reorder / Another Date -->
+                <div class="form-group">
+                    <label class="section-label">Would you like to order another date?</label>
+                    <div class="reorder-options">
+                        <label class="radio-card">
+                            <input type="radio" name="another-date" value="Yes! 🍓" required />
+                            <span>Yes! 🍓</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="another-date" value="I'll keep you updated" required />
+                            <span>I'll keep you updated</span>
+                        </label>
+                    </div>
+                    <div class="date-suggest hidden" id="date-suggest">
+                        <label for="next-date">Optional: suggest a day for the next one</label>
+                        <input type="date" id="next-date" />
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="actions">
+                    <button type="submit" class="btn-primary" id="submit-btn">
+                        Submit Review 💌
+                    </button>
+                    <button type="button" class="btn-return" id="return-btn">
+                        Return Item / Request Refund
+                    </button>
+                </div>
+                <p class="return-msg" id="return-msg"></p>
+            </form>
+        </section>
+
+        <!-- Receipt View (shown after submit) -->
+        <section class="receipt-card hidden" id="receipt-card">
+            <div class="receipt-top">
+                <span class="receipt-icon">🧾🍓</span>
+                <h2>Official Date Receipt</h2>
+                <p class="receipt-sub">Review received! Thank you for going out with Juan.</p>
+            </div>
+
+            <div class="receipt-body" id="receipt-body"></div>
+
+            <div class="receipt-footer">
+                <p class="receipt-note">Status: <strong>Sent to Juan ✓</strong></p>
+                <button type="button" class="btn-secondary" id="copy-btn">
+                    Copy Receipt 📋 in case you wanna save it for your records  🧍
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
